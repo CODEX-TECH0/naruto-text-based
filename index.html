@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naruto: The Hokage's Path | Professional Redesign</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --primary: #111827;      /* 60% - Main background */
+            --secondary: #1F2937;    /* 30% - Cards, sections */
+            --accent: #F59E0B;       /* 10% - Naruto orange accent */
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--primary);
+            color: #F9FAFB;
+            line-height: 1.6;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, var(--primary) 0%, #1a202c 100%);
+        }
+        
+        .accent-text {
+            color: var(--accent);
+        }
+        
+        .accent-border {
+            border-color: var(--accent);
+        }
+        
+        .card {
+            background-color: var(--secondary);
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .sharingan {
+            animation: spin 20s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .fade-in {
+            opacity: 0;
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+        
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+        
+        .pulse-accent {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(245, 158, 11, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--accent);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .music-player {
+            background: rgba(31, 41, 55, 0.9);
+            backdrop-filter: blur(10px);
+        }
+        
+        .btn-primary {
+            background-color: var(--accent);
+            color: var(--primary);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: #e69500;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(245, 158, 11, 0.3);
+        }
+        
+        .section-title {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 2rem;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 50%;
+            height: 3px;
+            background-color: var(--accent);
+            bottom: -10px;
+            left: 25%;
+        }
+        
+        .character-image {
+            background: linear-gradient(135deg, var(--secondary) 0%, #374151 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: #D1D5DB;
+        }
+        
+        .mission-rank {
+            transition: all 0.3s ease;
+        }
+        
+        .mission-rank:hover {
+            transform: scale(1.05);
+        }
+        
+        .mission-rank.active {
+            background-color: var(--accent);
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen">
+    <!-- Audio element for background music -->
+    <audio id="backgroundMusic" loop>
+        <source src="https://assets.mixkit.co/music/preview/mixkit-epic-heroic-ambition-447.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- Navigation -->
+    <nav class="py-6 px-4 md:px-8 border-b border-gray-800">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="w-10 h-10 rounded-full bg-accent flex items-center justify-center">
+                    <span class="text-primary font-bold">火</span>
+                </div>
+                <span class="text-xl font-bold">Hokage's Path</span>
+            </div>
+            
+            <div class="hidden md:flex space-x-8">
+                <a href="#" class="nav-link">Home</a>
+                <a href="#" class="nav-link">Characters</a>
+                <a href="#" class="nav-link">Jutsu</a>
+                <a href="#" class="nav-link">Missions</a>
+                <a href="#" class="nav-link">About</a>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <button class="music-player rounded-full p-3" id="musicToggle">
+                    <svg id="playIcon" class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path>
+                    </svg>
+                    <svg id="pauseIcon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zM7 8a1 1 0 012 0v4a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v4a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+                    </svg>
+                </button>
+                
+                <button class="md:hidden">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="py-16 md:py-24 px-4">
+        <div class="container mx-auto max-w-6xl">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-12 md:mb-0 fade-in">
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
+                        The Path of the <span class="accent-text">Hokage</span>
+                    </h1>
+                    <p class="text-xl text-gray-300 mb-8 max-w-lg">
+                        Discover the journey of Naruto Uzumaki from a lonely orphan to the Seventh Hokage of Konohagakure.
+                    </p>
+                    <div class="flex space-x-4">
+                        <button class="btn-primary px-6 py-3 rounded-lg font-semibold">
+                            Explore Characters
+                        </button>
+                        <button class="border border-gray-600 text-gray-300 px-6 py-3 rounded-lg font-semibold hover:border-accent hover:text-accent transition-colors">
+                            Watch Trailer
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="md:w-1/2 flex justify-center fade-in" style="animation-delay: 0.3s;">
+                    <div class="relative">
+                        <div class="w-64 h-64 sharingan pulse-accent">
+                            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="50" cy="50" r="45" fill="#DC2626"/>
+                                <circle cx="50" cy="50" r="35" fill="#EF4444"/>
+                                <circle cx="50" cy="50" r="20" fill="#111827"/>
+                                <g fill="#111827">
+                                    <path d="M50 15 L60 45 L90 45 L65 60 L75 90 L50 75 L25 90 L35 60 L10 45 L40 45 Z"/>
+                                </g>
+                            </svg>
+                        </div>
+                        <div class="absolute -bottom-4 -right-4 bg-accent text-primary px-4 py-2 rounded-lg font-bold">
+                            Believe It!
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Characters Section -->
+    <section class="py-16 px-4">
+        <div class="container mx-auto max-w-6xl">
+            <h2 class="text-3xl font-bold text-center mb-4 section-title fade-in">Legendary Shinobi</h2>
+            <p class="text-gray-400 text-center max-w-2xl mx-auto mb-12 fade-in">
+                Meet the heroes who shaped the destiny of the Shinobi World through their courage, sacrifice, and unwavering determination.
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Naruto Card -->
+                <div class="card p-6 fade-in" style="animation-delay: 0.2s;">
+                    <div class="character-image w-full h-48 mb-4">
+                        <span class="text-lg">NARUTO UZUMAKI</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Naruto Uzumaki</h3>
+                    <p class="text-gray-400 text-sm mb-4">Seventh Hokage</p>
+                    <p class="text-gray-300 mb-4">
+                        The jinchuriki of the Nine-Tails who never gave up on his dream to become Hokage.
+                    </p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-accent font-medium">Rasengan</span>
+                        <span class="bg-accent text-primary text-xs font-bold px-2 py-1 rounded">HOKAGE</span>
+                    </div>
+                </div>
+                
+                <!-- Sasuke Card -->
+                <div class="card p-6 fade-in" style="animation-delay: 0.4s;">
+                    <div class="character-image w-full h-48 mb-4">
+                        <span class="text-lg">SASUKE UCHIHA</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Sasuke Uchiha</h3>
+                    <p class="text-gray-400 text-sm mb-4">The Last Uchiha</p>
+                    <p class="text-gray-300 mb-4">
+                        The sole survivor of the Uchiha clan who walks his own path to protect the village from shadows.
+                    </p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-blue-400 font-medium">Chidori</span>
+                        <span class="bg-blue-500 text-white text-xs font-bold px-2 py-1 rounded">UCHIHA</span>
+                    </div>
+                </div>
+                
+                <!-- Sakura Card -->
+                <div class="card p-6 fade-in" style="animation-delay: 0.6s;">
+                    <div class="character-image w-full h-48 mb-4">
+                        <span class="text-lg">SAKURA HARUNO</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Sakura Haruno</h3>
+                    <p class="text-gray-400 text-sm mb-4">Elite Medical Ninja</p>
+                    <p class="text-gray-300 mb-4">
+                        A prodigious medical ninja trained by Tsunade, with immense chakra control and strength.
+                    </p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-pink-400 font-medium">Chakra Enhanced Strength</span>
+                        <span class="bg-pink-500 text-white text-xs font-bold px-2 py-1 rounded">MEDIC</span>
+                    </div>
+                </div>
+                
+                <!-- Kakashi Card -->
+                <div class="card p-6 fade-in" style="animation-delay: 0.8s;">
+                    <div class="character-image w-full h-48 mb-4">
+                        <span class="text-lg">KAKASHI HATAKE</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Kakashi Hatake</h3>
+                    <p class="text-gray-400 text-sm mb-4">Sixth Hokage</p>
+                    <p class="text-gray-300 mb-4">
+                        The legendary Copy Ninja with over a thousand jutsu in his arsenal and a Sharingan eye.
+                    </p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-purple-400 font-medium">Raikiri</span>
+                        <span class="bg-purple-500 text-white text-xs font-bold px-2 py-1 rounded">COPY NINJA</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Jutsu Section -->
+    <section class="py-16 px-4 bg-secondary">
+        <div class="container mx-auto max-w-6xl">
+            <h2 class="text-3xl font-bold text-center mb-4 section-title fade-in">Legendary Jutsu</h2>
+            <p class="text-gray-400 text-center max-w-2xl mx-auto mb-12 fade-in">
+                The powerful techniques that define the most skilled shinobi in the Naruto universe.
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="card p-8 fade-in" style="animation-delay: 0.2s;">
+                    <div class="flex items-center mb-6">
+                        <div class="w-16 h-16 rounded-full bg-gradient-to-br from-blue-400 to-accent flex items-center justify-center mr-4">
+                            <span class="text-primary font-bold text-xl">螺旋丸</span>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold">Rasengan</h3>
+                            <p class="text-gray-400">A-rank, Offensive</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-6">
+                        A technique created by the Fourth Hokage that forms a spinning ball of chakra in the user's hand. It requires excellent chakra control but doesn't require hand seals.
+                    </p>
+                    <div class="flex items-center text-sm text-gray-400">
+                        <span class="mr-4">Created by: Minato Namikaze</span>
+                        <span>Perfected by: Naruto Uzumaki</span>
+                    </div>
+                </div>
+                
+                <div class="card p-8 fade-in" style="animation-delay: 0.4s;">
+                    <div class="flex items-center mb-6">
+                        <div class="w-16 h-16 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center mr-4">
+                            <span class="text-white font-bold text-xl">千鳥</span>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold">Chidori</h3>
+                            <p class="text-gray-400">A-rank, Offensive</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-6">
+                        A technique created by Kakashi Hatake that concentrates a large amount of lightning-chakra in the user's hand. It produces a sound similar to a thousand birds chirping.
+                    </p>
+                    <div class="flex items-center text-sm text-gray-400">
+                        <span class="mr-4">Created by: Kakashi Hatake</span>
+                        <span>Mastered by: Sasuke Uchiha</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Board -->
+    <section class="py-16 px-4">
+        <div class="container mx-auto max-w-4xl">
+            <h2 class="text-3xl font-bold text-center mb-4 section-title fade-in">Mission Board</h2>
+            <p class="text-gray-400 text-center max-w-2xl mx-auto mb-12 fade-in">
+                Accept missions of various ranks to test your skills and earn rewards.
+            </p>
+            
+            <div class="card p-8 fade-in" style="animation-delay: 0.2s;">
+                <div class="flex flex-wrap justify-center gap-4 mb-8">
+                    <button class="mission-rank bg-green-600 text-white px-4 py-2 rounded-lg font-medium" data-rank="D">D-Rank</button>
+                    <button class="mission-rank bg-blue-600 text-white px-4 py-2 rounded-lg font-medium" data-rank="C">C-Rank</button>
+                    <button class="mission-rank bg-yellow-600 text-white px-4 py-2 rounded-lg font-medium" data-rank="B">B-Rank</button>
+                    <button class="mission-rank bg-orange-600 text-white px-4 py-2 rounded-lg font-medium" data-rank="A">A-Rank</button>
+                    <button class="mission-rank bg-red-600 text-white px-4 py-2 rounded-lg font-medium" data-rank="S">S-Rank</button>
+                </div>
+                
+                <div id="missionDisplay" class="bg-primary rounded-xl p-6 min-h-40">
+                    <p class="text-center text-gray-400 italic">Select a mission rank to view available missions</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-4 border-t border-gray-800">
+        <div class="container mx-auto max-w-6xl">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-8 h-8 rounded-full bg-accent flex items-center justify-center">
+                            <span class="text-primary font-bold text-sm">火</span>
+                        </div>
+                        <span class="text-lg font-bold">Hokage's Path</span>
+                    </div>
+                    <p class="text-gray-400 text-sm">
+                        A tribute to Masashi Kishimoto's Naruto universe
+                    </p>
+                </div>
+                
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-accent transition-colors">Terms</a>
+                    <a href="#" class="text-gray-400 hover:text-accent transition-colors">Privacy</a>
+                    <a href="#" class="text-gray-400 hover:text-accent transition-colors">Contact</a>
+                </div>
+            </div>
+            
+            <div class="mt-8 pt-8 border-t border-gray-800 text-center text-gray-500 text-sm">
+                <p>© 2024 Naruto: The Hokage's Path. All rights reserved to the respective owners.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Music player functionality
+        const backgroundMusic = document.getElementById('backgroundMusic');
+        const musicToggle = document.getElementById('musicToggle');
+        const playIcon = document.getElementById('playIcon');
+        const pauseIcon = document.getElementById('pauseIcon');
+        
+        musicToggle.addEventListener('click', function() {
+            if (backgroundMusic.paused) {
+                backgroundMusic.play();
+                playIcon.classList.add('hidden');
+                pauseIcon.classList.remove('hidden');
+            } else {
+                backgroundMusic.pause();
+                playIcon.classList.remove('hidden');
+                pauseIcon.classList.add('hidden');
+            }
+        });
+        
+        // Mission board functionality
+        const missionRanks = document.querySelectorAll('.mission-rank');
+        const missionDisplay = document.getElementById('missionDisplay');
+        
+        const missions = {
+            'D': [
+                'Find Tora the Cat',
+                'Weed the Garden',
+                'Paint the Fence',
+                'Help with Groceries'
+            ],
+            'C': [
+                'Bodyguard Duty',
+                'Capture a Pet',
+                'Chase Bandits',
+                'Escort a Merchant'
+            ],
+            'B': [
+                'Assassination Mission',
+                'Escort a Daimyo',
+                'Capture a Criminal',
+                'Investigate a Mystery'
+            ],
+            'A': [
+                'S-Class Escort',
+                'Infiltration Mission',
+                'Assassinate a Target',
+                'Protect the Village'
+            ],
+            'S': [
+                'Defeat an Akatsuki Member',
+                'Protect the Jinchuriki',
+                'Stop a Village Invasion',
+                'Retrieve a Forbidden Scroll'
+            ]
+        };
+        
+        missionRanks.forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons
+                missionRanks.forEach(btn => btn.classList.remove('active'));
+                
+                // Add active class to clicked button
+                this.classList.add('active');
+                
+                const rank = this.getAttribute('data-rank');
+                const missionList = missions[rank];
+                
+                let missionHTML = `<h3 class="text-xl font-bold mb-4 accent-text">${rank}-Rank Missions</h3>`;
+                missionHTML += '<ul class="space-y-3">';
+                
+                missionList.forEach(mission => {
+                    missionHTML += `<li class="text-gray-300 bg-secondary p-3 rounded-lg flex items-center">
+                        <span class="w-2 h-2 bg-accent rounded-full mr-3"></span>
+                        ${mission}
+                    </li>`;
+                });
+                
+                missionHTML += '</ul>';
+                
+                missionDisplay.innerHTML = missionHTML;
+            });
+        });
+        
+        // Add scroll animation for elements
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
